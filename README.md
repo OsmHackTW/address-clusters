@@ -6,6 +6,8 @@ road and alley names in Taiwan.
 
 ![Address clusters around Da'an, Taipei, over OpenStreetMap](screenshot.jpg)
 
+Try the [web demo](https://osmhacktw.github.io/address-clusters/) in your browser.
+
 ## How to use
 
 ### Serve raster tiles
@@ -36,6 +38,29 @@ docker run --rm -p 127.0.0.1:8886:8080 -v ./source:/source:ro ghcr.io/osmhacktw/
 
 When changing the style, build the image locally with `docker build -t address-clusters tileserver/`
 and run `address-clusters` in place of the image above.
+
+### Web demo
+
+[web/](web/) is a static page that shows the clusters over an [OpenFreeMap](https://openfreemap.org/) base map
+with [MapLibre GL JS](https://maplibre.org/) and [PMTiles](https://docs.protomaps.com/pmtiles/),
+loaded from CDNs without a build step.
+It reuses the layers in [tileserver/styles/address-clusters.json](tileserver/styles/address-clusters.json),
+switching the label font to the base map's Noto Sans;
+Chinese characters are drawn with system fonts through MapLibre's `localIdeographFontFamily`.
+Click a cluster to see its address counts.
+
+`web/address-clusters.json` and `web/cluster.pmtiles` are symlinks to the style and to `source/cluster.pmtiles`.
+To try it locally, generate `source/cluster.pmtiles` or download it from the latest release
+with `gh release download --pattern cluster.pmtiles --dir source`,
+then serve `web/` with a server that supports HTTP range requests
+(Python's `http.server` does not), for example:
+
+```sh
+npx http-server web -p 8087 -c-1
+```
+
+Then open `http://localhost:8087/`.
+Add `?pmtiles=<url>` to load another PMTiles file.
 
 ### Generate PMTiles from an OSM extract
 
@@ -69,6 +94,12 @@ and builds the tile server image with the PMTiles bundled
 The image workflow can also be run alone to rebuild the image for an existing release,
 e.g. after changing the style.
 
+The same run deploys the [web demo](#web-demo) with the new PMTiles to GitHub Pages
+([pages.yml](.github/workflows/pages.yml)); the PMTiles file is not committed.
+The Pages workflow can also be run alone, with the latest or a given release,
+e.g. after changing the page or to roll back the data.
+Pages must be set to deploy from GitHub Actions in the repository settings.
+
 ## Design
 
 ### Architecture
@@ -95,6 +126,8 @@ OSM extract (.pbf) ──importer──▶ PostGIS ──converter──▶ clus
   into raster tiles with the style in [tileserver/styles/](tileserver/styles/),
   for editors that cannot display vector tiles.
   Traditional Chinese glyphs are built from Noto Sans CJK TC when building the image.
+
+The [web demo](#web-demo) reads the same PMTiles directly in the browser.
 
 ### How clusters are made
 

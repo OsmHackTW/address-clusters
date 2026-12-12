@@ -106,3 +106,13 @@ jobs:
     uses: ./.github/workflows/tileserver-image.yml
     with:
       tag: ${{ needs.tiles.outputs.tag }}
+
+  pages:
+    needs: tiles
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      tag: ${{ needs.tiles.outputs.tag }}

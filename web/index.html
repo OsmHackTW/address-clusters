@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Address Cluster Map of Taiwan</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.22.0/dist/maplibre-gl.css" crossorigin="anonymous">
+  <style>
+    html, body, #map { height: 100%; margin: 0; }
+    body { font-family: system-ui, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    .info {
+      position: absolute; top: 10px; left: 10px; z-index: 1;
+      max-width: 18rem; padding: 6px 10px; border-radius: 4px;
+      background: rgb(255 255 255 / 0.9); box-shadow: 0 0 0 2px rgb(0 0 0 / 0.1);
+      font-size: 13px; line-height: 1.4;
+    }
+    .info h1 { margin: 0; font-size: 15px; }
+    .info p { margin: 2px 0 0; }
+    .maplibregl-popup-content { font-size: 13px; }
+    .maplibregl-popup-content dl { display: grid; grid-template-columns: auto auto; gap: 0 8px; margin: 4px 0 0; }
+    .maplibregl-popup-content dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="info">
+    <h1>Address Cluster Map of Taiwan</h1>
+    <p>Clusters of imported addresses by street. Labels appear from z15; click a cluster for details.
+      <a href="https://github.com/OsmHackTW/address-clusters">Source</a></p>
+  </div>
+  <div id="map"></div>
+  <!-- MapLibre ships only a UMD build, which sets the maplibregl global. -->
+  <script src="https://unpkg.com/maplibre-gl@5.22.0/dist/maplibre-gl.js" crossorigin="anonymous"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
