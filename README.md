@@ -48,15 +48,15 @@ The download is named `taiwan-YYMMDD.osm.pbf`, so set `PBF` to its filename
 and build the clusters, and the `converter` to use GDAL to generate `source/cluster.pmtiles`:
 
 ```sh
-export PBF=taiwan-261111.osm.pbf
+export PBF=taiwan-261211.osm.pbf
 docker compose run --rm importer
 docker compose run --rm converter
 ```
 
-As of October 2026 (`taiwan-261022.osm.pbf`), the `importer` took about 190 seconds and the `converter` took about 105 seconds
+As of December 2026 (`taiwan-261211.osm.pbf`), the `importer` took about 205 seconds and the `converter` took about 125 seconds
 on my Ryzen 5 5600G machine running WSL 2.
-The `addresses` table will have 9,711,502 entries on 5,184,341 distinct positions, generating 235,879 address clusters;
-the generated PMTiles file is 45 MB.
+The `addresses` table will have 10,040,731 entries on 5,451,464 distinct positions, generating 247,462 address clusters;
+the generated PMTiles file is 48 MB.
 
 ### Releases
 
@@ -86,6 +86,8 @@ OSM extract (.pbf) ──importer──▶ PostGIS ──converter──▶ clus
   with a flex style ([importer/addresses.lua](importer/addresses.lua)).
   Only nodes with `addr:city` and a source tag (`addr:TW:dataset` or `source:url`) are kept,
   which selects the open data imports.
+  Nodes with `source=桃園市政府` are kept too, for an independent import in Bade, Taoyuan
+  that has neither tag.
   Then [importer/cluster.sql](importer/cluster.sql) builds the `address_clusters` materialized view.
 * `converter`: GDAL's `ogr2ogr` exports `address_clusters` as vector tiles (z10–z15)
   into `source/cluster.pmtiles`.
